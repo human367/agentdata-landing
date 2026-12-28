@@ -143,7 +143,7 @@ passed  1.00  format-region-filter</code></pre>
 <p>Put the limits into the prompt in plain words, the way a customer would say them. If your code applies the filters for the model, you are testing your code and not the agent.</p>
 
 <h2>Why the script records every call</h2>
-<p>The <code>/api/evaluate</code> endpoint scores the run you send it. It does not look up what happened in the shop. When we reported a price of $1.00 for a product that costs $49.99, the budget check passed.</p>
+<p>The <code>/api/evaluate</code> endpoint scores the run you send it. It does not look up what happened in the shop. When we reported a price of $1.00 for a product that costs $49.99, the budget check passed. In the <code>multi-step-purchase</code> scenario, even a product that does not exist passes.</p>
 <p>So never let the model fill in that report. In the script, product, price and email come from the order confirmation, and the steps come from the recorded calls. Use the same rule in your own tests, whichever tool you choose.</p>
 
 <h2>Run each scenario more than once</h2>
@@ -155,6 +155,7 @@ passed  1.00  format-region-filter</code></pre>
 <li><strong>Payments.</strong> Checkout is simulated and no money moves.</li>
 <li><strong>Real shop pages.</strong> The agent talks to an API, not to a website with pop-ups and variants.</li>
 <li><strong>ACP and UCP.</strong> AgentData does not implement these commerce protocols. Our <a href="/guides/ai-shopping-agent-sandboxes-compared">comparison of sandboxes</a> lists tools that do.</li>
+<li><strong>Private data.</strong> Submitted runs are public at <code>/api/runs</code>, including the email address. Always use a dummy address such as <code>agent@example.com</code>.</li>
 <li><strong>Parallel runs.</strong> All users share one cart. If a result looks odd, run it again.</li>
 </ul>
 

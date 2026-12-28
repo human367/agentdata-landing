@@ -4,16 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI shopping agent sandboxes compared | AgentData</title>
-  <meta name="description" content="Seven ways to test an AI shopping agent without real purchases: AgentData, acp-sandbox, UCP.tools, ShopGym, WebShop, ACES and tau-bench, and what each one checks.">
+  <meta name="description" content="Nine tools for testing AI shopping agents without real purchases, from AgentData and acp-sandbox to UCP Playground and ShopGym, and what each one checks.">
   <link rel="canonical" href="https://agentdata.shop/guides/ai-shopping-agent-sandboxes-compared">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/guides/guides.css">
   <meta property="og:title" content="AI shopping agent sandboxes compared">
-  <meta property="og:description" content="Seven ways to test an AI shopping agent without real purchases: AgentData, acp-sandbox, UCP.tools, ShopGym, WebShop, ACES and tau-bench, and what each one checks.">
+  <meta property="og:description" content="Nine tools for testing AI shopping agents without real purchases, from AgentData and acp-sandbox to UCP Playground and ShopGym, and what each one checks.">
   <meta property="og:url" content="https://agentdata.shop/guides/ai-shopping-agent-sandboxes-compared">
   <meta property="og:type" content="article">
   <meta name="twitter:card" content="summary">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "AI shopping agent sandboxes compared", "description": "Seven ways to test an AI shopping agent without real purchases: AgentData, acp-sandbox, UCP.tools, ShopGym, WebShop, ACES and tau-bench, and what each one checks.", "url": "https://agentdata.shop/guides/ai-shopping-agent-sandboxes-compared", "inLanguage": "en", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "author": {"@type": "Organization", "name": "AgentData", "url": "https://agentdata.shop"}, "publisher": {"@type": "Organization", "name": "AgentData", "url": "https://agentdata.shop"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "AI shopping agent sandboxes compared", "description": "Nine tools for testing AI shopping agents without real purchases, from AgentData and acp-sandbox to UCP Playground and ShopGym, and what each one checks.", "url": "https://agentdata.shop/guides/ai-shopping-agent-sandboxes-compared", "inLanguage": "en", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "author": {"@type": "Organization", "name": "AgentData", "url": "https://agentdata.shop"}, "publisher": {"@type": "Organization", "name": "AgentData", "url": "https://agentdata.shop"}}</script>
 </head>
 <body>
 <nav aria-label="Main">
@@ -23,7 +23,7 @@
 <main>
 <h1>AI shopping agent sandboxes compared</h1>
 <p class="meta">AgentData · Examples and links checked on 28 December 2026</p>
-<p class="lead">Choose by the question you need answered. AgentData checks whether the agent bought the right thing, acp-sandbox checks the ACP checkout, UCP.tools checks a store, and ShopGym and WebShop test agents that browse web pages.</p>
+<p class="lead">Choose by the question you need answered. AgentData checks buying decisions, acp-sandbox checks the ACP checkout, UCP Playground and UCP.tools check a store, and ShopGym and WebShop test agents that browse web pages.</p>
 <p>We make AgentData, so read our own row with that in mind. The other rows are based on each project's public documentation. We have not run those tools ourselves.</p>
 
 <h2>Overview</h2>
@@ -32,6 +32,8 @@
 <tbody>
 <tr><td><a href="https://docs.agentdata.shop">AgentData</a></td><td>Checking budget, limits, no-match cases and the full buying flow</td><td>Hosted API, no signup</td><td>Small demo catalog, simulated checkout, no ACP or UCP</td></tr>
 <tr><td><a href="https://github.com/flovoice53-tech/acp-sandbox">acp-sandbox</a></td><td>Testing an agent's checkout against the Agentic Commerce Protocol</td><td>Hosted API and MCP server, or self-hosted</td><td>PayPal sandbox payments, no shipping options, fixed demo catalog</td></tr>
+<tr><td><a href="https://futureagi.com/blog/agentic-commerce-test-ai-shopping-agents/">Future AGI</a></td><td>Testing your agent in conversations with difficult simulated shoppers</td><td>Python kit or hosted platform</td><td>You connect a sandbox or mocked shop yourself</td></tr>
+<tr><td><a href="https://ucpplayground.com/">UCP Playground</a></td><td>Seeing how 35 different models shop in a UCP store</td><td>Hosted, works without signing in</td><td>Runs its own agent. Includes test stores. We found no way to connect your own agent</td></tr>
 <tr><td><a href="https://ucptools.dev/simulator">UCP.tools simulator</a></td><td>Checking whether your store works for agents that use UCP</td><td>Enter a store domain</td><td>Tests the store, not your agent</td></tr>
 <tr><td><a href="https://github.com/agentic-foundation-modeling-research/shop-gym">ShopGym</a></td><td>Testing browser agents in realistic copies of online stores</td><td>Self-hosted, needs Python and Node</td><td>From Shopify. Custom licence, so read it before use</td></tr>
 <tr><td><a href="https://github.com/princeton-nlp/WebShop">WebShop</a></td><td>Research on finding a product from a written instruction</td><td>Self-hosted, needs Python and Java</td><td>1.18 million products and 12,087 instructions, published in 2022</td></tr>
@@ -47,7 +49,7 @@
 <p>Look at ShopGym first. It generates self-contained test shops from live storefronts and creates tasks for them. The <a href="https://arxiv.org/abs/2605.16116">ShopGym paper</a> reports 224 generated tasks across six sandbox shops. WebShop is older and simpler, and is mainly useful for comparing results with earlier research.</p>
 
 <h2>If you run a store</h2>
-<p>You need to know whether other people's agents can use your shop. The UCP.tools simulator checks a store's UCP profile and simulates a checkout. The agent-side tools on this page do not answer that question.</p>
+<p>You need to know whether other people's agents can use your shop. If your shop supports UCP, the UCP.tools simulator checks its profile and simulates a checkout. UCP Playground lets AI models shop in it and shows how they did. The other tools on this page do not answer that question.</p>
 
 <h2>What none of them proves</h2>
 <p>A sandbox pass does not show that an agent is safe with real money. Before launch, add a spending limit in code and ask the customer to confirm the order. The <a href="/guides/ai-agent-budget-limits">budget guide</a> shows how to enforce a limit outside the model.</p>

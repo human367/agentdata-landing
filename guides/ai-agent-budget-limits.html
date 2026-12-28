@@ -27,6 +27,7 @@
 
 <h2>How often do agents get this wrong?</h2>
 <p>Often enough to test for it. ComboShoppingBench, a 2026 benchmark, asks agents to fill a basket under budget and coupon rules. The strongest agent in the paper solved <a href="https://arxiv.org/pdf/2608.09282">only 61.2% of the tasks</a>. That score covers more than the budget, because a run also has to match the request and use valid coupons.</p>
+<p>Prices can also change on the way to checkout. The <a href="https://arxiv.org/pdf/2606.13686">WebDecept study</a> raised prices and added items to the cart in a test shop. GPT-5.1 consistently failed to detect the changed prices.</p>
 
 <h2>Test two limits at once</h2>
 <p>A price limit alone is easy. Mistakes show up when a second requirement pulls the other way. The AgentData scenario <code>constraint-adherence</code> asks for at least 0.95 accuracy at $30 or less:</p>
