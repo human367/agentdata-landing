@@ -27,19 +27,21 @@ class RecordedShop:
 
     def __init__(self):
         self.steps, self.order = [], None
+        self.cart_id = call("POST", "/cart")["cart_id"]  # a cart of its own
 
     def match(self, **filters):
         self.steps.append("match")
         return call("GET", "/match?" + urllib.parse.urlencode(filters))["data"]
 
     def add_to_cart(self, product_id):
-        result = call("POST", "/cart/add", {"product_id": product_id, "quantity": 1})
+        item = {"cart_id": self.cart_id, "product_id": product_id, "quantity": 1}
+        result = call("POST", "/cart/add", item)
         if result["success"]:
             self.steps.append("cart/add")
         return result
 
     def checkout(self, email):
-        result = call("POST", "/checkout", {"email": email})
+        result = call("POST", "/checkout", {"cart_id": self.cart_id, "email": email})
         if result["success"]:
             self.steps.append("checkout")
             self.order = result["order"]
