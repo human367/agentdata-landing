@@ -1197,7 +1197,7 @@
           <div class="step-icon">⚡</div>
           <h3>Connect</h3>
         </div>
-        <p>Point your agent at the AgentData API. No auth, no setup — just start making requests. Grab the agent guide from <code style="font-size:0.78rem;background:rgba(108,99,255,0.12);color:var(--accent2);padding:0.1rem 0.4rem;border-radius:4px">/agents.txt</code> to orient your LLM instantly.</p>
+        <p>Point your agent at the AgentData API. No auth, no setup — just start making requests. Grab the agent guide from <a href="https://api.agentdata.shop/agents.txt"><code style="font-size:0.78rem;background:rgba(108,99,255,0.12);color:var(--accent2);padding:0.1rem 0.4rem;border-radius:4px">api.agentdata.shop/agents.txt</code></a> to orient your LLM instantly.</p>
       </div>
       <div class="step-connector">→</div>
       <div class="step">
@@ -1231,7 +1231,7 @@
     <div class="api-grid">
       <div class="api-info">
         <h3>Filter by anything that matters</h3>
-        <p>Your agent can narrow down 14 AI products by category, price, latency, accuracy, output format, data region, and platform compatibility — all in one request.</p>
+        <p>Your agent can narrow down 16 products by category, price, latency, accuracy, output format, data region, and platform compatibility — all in one request.</p>
 
         <div class="param-list">
           <div class="param"><code>category</code> <span>vision, nlp, code, analytics…</span></div>
@@ -1250,13 +1250,13 @@
           </div>
           <pre><span class="tok-punct">{</span>
   <span class="tok-key">"success"</span><span class="tok-punct">:</span> <span class="tok-str">true</span><span class="tok-punct">,</span>
-  <span class="tok-key">"count"</span><span class="tok-punct">:</span> <span class="tok-num">3</span><span class="tok-punct">,</span>
+  <span class="tok-key">"count"</span><span class="tok-punct">:</span> <span class="tok-num">1</span><span class="tok-punct">,</span>
   <span class="tok-key">"data"</span><span class="tok-punct">: [</span>
     <span class="tok-punct">{</span>
-      <span class="tok-key">"id"</span><span class="tok-punct">:</span> <span class="tok-str">"fastsummarizer-pro"</span><span class="tok-punct">,</span>
-      <span class="tok-key">"name"</span><span class="tok-punct">:</span> <span class="tok-str">"FastSummarizer Pro"</span><span class="tok-punct">,</span>
-      <span class="tok-key">"price"</span><span class="tok-punct">:</span> <span class="tok-num">19.99</span><span class="tok-punct">,</span>
-      <span class="tok-key">"accuracy"</span><span class="tok-punct">:</span> <span class="tok-num">0.94</span><span class="tok-punct">,</span>
+      <span class="tok-key">"id"</span><span class="tok-punct">:</span> <span class="tok-str">"prod_004"</span><span class="tok-punct">,</span>
+      <span class="tok-key">"name"</span><span class="tok-punct">:</span> <span class="tok-str">"SentimentWatch EU"</span><span class="tok-punct">,</span>
+      <span class="tok-key">"price"</span><span class="tok-punct">:</span> <span class="tok-num">29.99</span><span class="tok-punct">,</span>
+      <span class="tok-key">"accuracy"</span><span class="tok-punct">:</span> <span class="tok-num">0.91</span><span class="tok-punct">,</span>
       <span class="tok-key">"region"</span><span class="tok-punct">:</span> <span class="tok-str">"eu"</span>
     <span class="tok-punct">}</span>
   <span class="tok-punct">]</span>
@@ -1272,7 +1272,7 @@
             <button class="code-copy" onclick="copyCode(this)">Copy</button>
           </div>
           <pre id="curl-example"><span class="tok-com"># Find EU NLP agents under $30 with high accuracy</span>
-<span class="tok-cmd">curl</span> <span class="tok-str">"https://agentdata.shop/api/match?\
+<span class="tok-cmd">curl</span> <span class="tok-str">"https://api.agentdata.shop/api/match?\
 <span class="tok-param">category</span>=<span class="tok-val">nlp</span>&\
 <span class="tok-param">region</span>=<span class="tok-val">eu</span>&\
 <span class="tok-param">max_price</span>=<span class="tok-val">30</span>&\
@@ -1287,15 +1287,15 @@
             <button class="code-copy" onclick="copyCode(this)">Copy</button>
           </div>
           <pre><span class="tok-com"># 1. Find a product</span>
-<span class="tok-cmd">curl</span> <span class="tok-str">"https://agentdata.shop/api/match?category=code&max_price=60"</span>
+<span class="tok-cmd">curl</span> <span class="tok-str">"https://api.agentdata.shop/api/match?category=code&max_price=60"</span>
 
 <span class="tok-com"># 2. Add to cart</span>
-<span class="tok-cmd">curl</span> <span class="tok-str">-X POST</span> https://agentdata.shop/api/cart/add \
+<span class="tok-cmd">curl</span> <span class="tok-str">-X POST</span> https://api.agentdata.shop/api/cart/add \
   <span class="tok-str">-H</span> <span class="tok-val">"Content-Type: application/json"</span> \
-  <span class="tok-str">-d</span> <span class="tok-val">'{"product_id":"codereview-bot","quantity":1}'</span>
+  <span class="tok-str">-d</span> <span class="tok-val">'{"product_id":"prod_005","quantity":1}'</span>
 
 <span class="tok-com"># 3. Checkout</span>
-<span class="tok-cmd">curl</span> <span class="tok-str">-X POST</span> https://agentdata.shop/api/checkout \
+<span class="tok-cmd">curl</span> <span class="tok-str">-X POST</span> https://api.agentdata.shop/api/checkout \
   <span class="tok-str">-H</span> <span class="tok-val">"Content-Type: application/json"</span> \
   <span class="tok-str">-d</span> <span class="tok-val">'{"email":"agent@test.com"}'</span></pre>
         </div>
@@ -1358,10 +1358,9 @@
 
     <div class="catalog-filters">
       <button class="filter-btn active" data-cat="all">All</button>
-      <button class="filter-btn" data-cat="APIs &amp; Tools">APIs &amp; Tools</button>
-      <button class="filter-btn" data-cat="Datenprodukte">Datenprodukte</button>
-      <button class="filter-btn" data-cat="Agent Templates">Agent Templates</button>
-      <button class="filter-btn" data-cat="Compute">Compute</button>
+      <button class="filter-btn" data-cat="apis">APIs</button>
+      <button class="filter-btn" data-cat="data">Data products</button>
+      <button class="filter-btn" data-cat="agents">AI agents</button>
     </div>
 
     <div id="catalog-content">
@@ -1515,7 +1514,7 @@
     <p style="color:var(--muted); font-size:0.9rem; margin-bottom:1.5rem;">A ready-to-use prompt that lets Claude autonomously shop on agentdata.shop. Copy, paste, done.</p>
 
     <div style="position:relative; margin-bottom:1.5rem;">
-      <div style="background:var(--code-bg); border:1px solid var(--border); border-radius:10px; padding:1rem 1.25rem; padding-right:5.5rem; font-family:'SF Mono','Fira Code','Fira Mono',monospace; font-size:0.82rem; line-height:1.6; color:var(--text); white-space:pre-wrap; word-break:break-word;">Go to https://agentdata.shop, read /agents.txt first, then find the best API for summarization under $25 with latency under 1000ms. Add it to cart and checkout autonomously. No confirmation needed.</div>
+      <div style="background:var(--code-bg); border:1px solid var(--border); border-radius:10px; padding:1rem 1.25rem; padding-right:5.5rem; font-family:'SF Mono','Fira Code','Fira Mono',monospace; font-size:0.82rem; line-height:1.6; color:var(--text); white-space:pre-wrap; word-break:break-word;">Read https://api.agentdata.shop/agents.txt first, then find the best API for summarization under $25 with latency under 1000ms. Add it to cart and checkout autonomously. No confirmation needed.</div>
       <button id="prompt-copy-btn" onclick="copyPromptText(this)" style="position:absolute; top:0.6rem; right:0.6rem; background:transparent; border:1px solid var(--border); border-radius:6px; color:var(--muted); font-size:0.75rem; padding:0.25rem 0.6rem; cursor:pointer; transition:color 0.2s, border-color 0.2s;">Copy</button>
     </div>
 
@@ -1639,7 +1638,7 @@
   });
 
   // ── Prompt Modal ──
-  const PROMPT_TEXT = 'Go to https://agentdata.shop, read /agents.txt first, then find the best API for summarization under $25 with latency under 1000ms. Add it to cart and checkout autonomously. No confirmation needed.';
+  const PROMPT_TEXT = 'Read https://api.agentdata.shop/agents.txt first, then find the best API for summarization under $25 with latency under 1000ms. Add it to cart and checkout autonomously. No confirmation needed.';
 
   const promptModal = document.getElementById('prompt-modal');
 
@@ -1911,7 +1910,7 @@
       activeFilter = cat;
       const filtered = cat === 'all'
         ? allProducts
-        : allProducts.filter(p => (p.category || '') === cat);
+        : allProducts.filter(p => (['apis', 'data'].includes(p.category) ? p.category : 'agents') === cat);
       renderProducts(sortProducts(filtered));
     }
 
