@@ -155,7 +155,7 @@ passed  1.00  format-region-filter</code></pre>
 <li><strong>Payments.</strong> Checkout is simulated and no money moves.</li>
 <li><strong>Real shop pages.</strong> The agent talks to an API, not to a website with pop-ups and variants.</li>
 <li><strong>ACP and UCP.</strong> AgentData does not implement these commerce protocols. Our <a href="/guides/ai-shopping-agent-sandboxes-compared">comparison of sandboxes</a> lists tools that do.</li>
-<li><strong>Private data.</strong> Submitted runs are public at <code>/api/runs</code>, including the email address. Always use a dummy address such as <code>agent@example.com</code>.</li>
+<li><strong>Private data.</strong> Submitted runs appear in a public list at <code>/api/runs</code> with product, price, steps and score. Email addresses and error texts are not stored. Still use a dummy address such as <code>agent@example.com</code> in tests.</li>
 <li><strong>Parallel runs.</strong> All users share one cart. If a result looks odd, run it again.</li>
 </ul>
 
