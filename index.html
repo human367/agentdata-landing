@@ -1289,15 +1289,18 @@
           <pre><span class="tok-com"># 1. Find a product</span>
 <span class="tok-cmd">curl</span> <span class="tok-str">"https://api.agentdata.shop/api/match?category=code&max_price=60"</span>
 
-<span class="tok-com"># 2. Add to cart</span>
+<span class="tok-com"># 2. Create a cart. It returns your cart_id</span>
+<span class="tok-cmd">curl</span> <span class="tok-str">-X POST</span> https://api.agentdata.shop/api/cart
+
+<span class="tok-com"># 3. Add to cart</span>
 <span class="tok-cmd">curl</span> <span class="tok-str">-X POST</span> https://api.agentdata.shop/api/cart/add \
   <span class="tok-str">-H</span> <span class="tok-val">"Content-Type: application/json"</span> \
-  <span class="tok-str">-d</span> <span class="tok-val">'{"product_id":"prod_005","quantity":1}'</span>
+  <span class="tok-str">-d</span> <span class="tok-val">'{"cart_id":"YOUR_CART_ID","product_id":"prod_005","quantity":1}'</span>
 
-<span class="tok-com"># 3. Checkout</span>
+<span class="tok-com"># 4. Checkout</span>
 <span class="tok-cmd">curl</span> <span class="tok-str">-X POST</span> https://api.agentdata.shop/api/checkout \
   <span class="tok-str">-H</span> <span class="tok-val">"Content-Type: application/json"</span> \
-  <span class="tok-str">-d</span> <span class="tok-val">'{"email":"agent@test.com"}'</span></pre>
+  <span class="tok-str">-d</span> <span class="tok-val">'{"cart_id":"YOUR_CART_ID","email":"agent@test.com"}'</span></pre>
         </div>
 
         <div class="code-block" style="margin-top:1rem">
