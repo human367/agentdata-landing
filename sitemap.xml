@@ -2,6 +2,26 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://agentdata.shop/</loc>
-    <lastmod>2026-04-02</lastmod>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://agentdata.shop/guides/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://agentdata.shop/guides/how-to-test-ai-shopping-agents</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://agentdata.shop/guides/ai-shopping-agent-sandboxes-compared</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://agentdata.shop/guides/when-no-product-matches</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://agentdata.shop/guides/ai-agent-budget-limits</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
 </urlset>

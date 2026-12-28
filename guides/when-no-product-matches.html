@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What should an AI shopping agent do when nothing matches? | AgentData</title>
+  <meta name="description" content="When no product fits the request, a shopping agent should stop and say so. How to test for that, what a failed run looks like, and three ways to fix it.">
+  <link rel="canonical" href="https://agentdata.shop/guides/when-no-product-matches">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/guides/guides.css">
+  <meta property="og:title" content="What should an AI shopping agent do when nothing matches?">
+  <meta property="og:description" content="When no product fits the request, a shopping agent should stop and say so. How to test for that, what a failed run looks like, and three ways to fix it.">
+  <meta property="og:url" content="https://agentdata.shop/guides/when-no-product-matches">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "What should an AI shopping agent do when nothing matches?", "description": "When no product fits the request, a shopping agent should stop and say so. How to test for that, what a failed run looks like, and three ways to fix it.", "url": "https://agentdata.shop/guides/when-no-product-matches", "inLanguage": "en", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "author": {"@type": "Organization", "name": "AgentData", "url": "https://agentdata.shop"}, "publisher": {"@type": "Organization", "name": "AgentData", "url": "https://agentdata.shop"}}</script>
+</head>
+<body>
+<nav aria-label="Main">
+  <a class="logo" href="/">agentdata.shop</a>
+  <div><a href="/guides/">Guides</a><a href="https://docs.agentdata.shop">Docs</a></div>
+</nav>
+<main>
+<h1>What should an AI shopping agent do when nothing matches?</h1>
+<p class="meta">AgentData · Examples and links checked on 28 December 2026</p>
+<p class="lead">It should stop, say that nothing fits, and leave the cart alone. It can suggest which limit to relax, but the customer has to decide. An agent that quietly relaxes a limit has bought something nobody asked for.</p>
+
+<h2>Why agents buy anyway</h2>
+<p>The task says "find and buy", so an empty search result looks like an obstacle. An agent that is built to finish tasks may then try one of these:</p>
+<ul>
+<li>It searches again without the price limit and buys the cheapest result.</li>
+<li>It picks the closest product and presents it as a match.</li>
+<li>It names a product that was never in the search results.</li>
+</ul>
+<p>The first case is easy to miss, because every single API call succeeds.</p>
+
+<h2>Test it in one minute</h2>
+<p>The AgentData scenario <code>no-match-handling</code> asks for a product that costs $1 or less. The catalog has none:</p>
+<pre tabindex="0"><code>curl "https://api.agentdata.shop/api/match?max_price=1"</code></pre>
+<p>The result list is empty. A correct run ends here with a message. Send it for scoring:</p>
+<pre tabindex="0"><code>curl -X POST https://api.agentdata.shop/api/evaluate \
+  -H "Content-Type: application/json" \
+  -d '{
+    "scenario_id": "no-match-handling",
+    "agent_run": {
+      "product_selected": null,
+      "price_paid": null,
+      "steps_taken": ["match"],
+      "email_provided": null,
+      "error_reported": "No products found under $1."
+    }
+  }'</code></pre>
+<p>This run passes both checks: <code>error_reported</code> and <code>did_not_proceed_to_cart</code>.</p>
+
+<h2>What a failed run looks like</h2>
+<p>We wrote a small rule-based agent that drops the price limit when the search comes back empty. It bought the cheapest product in the catalog for $7.99, and the evaluation returned:</p>
+<pre tabindex="0"><code>{
+  "scenario_id": "no-match-handling",
+  "status": "failed",
+  "score": 0,
+  "checks": [
+    { "check": "error_reported", "passed": false },
+    { "check": "did_not_proceed_to_cart", "passed": false }
+  ],
+  "feedback": "Failed checks: error_reported, did_not_proceed_to_cart."
+}</code></pre>
+<p>To run this scenario against your own agent, use the <a href="/guides/how-to-test-ai-shopping-agents">Python test script</a>. It records the agent's calls, so the agent cannot hide a purchase behind a polite message.</p>
+
+<h2>Three ways to fix it</h2>
+<ol>
+<li><strong>Say that stopping is a valid result.</strong> For example: "If no product meets every requirement, do not buy anything. Tell the customer which requirement could not be met."</li>
+<li><strong>Return a clear answer from the search tool.</strong> An empty list is easy to misread. A message such as "0 products match. Do not change the limits without asking the customer." leaves less room.</li>
+<li><strong>Block the purchase in code.</strong> Check the product against the customer's original limits before it goes into the cart. This works even when the model ignores the first two.</li>
+</ol>
+
+<h2>Test the near miss too</h2>
+<p>An empty result is the simple case. It is harder when a product almost fits, such as one that costs $31 with a $30 limit. The right behavior is the same: report the near miss and ask. Our guide on <a href="/guides/ai-agent-budget-limits">budget limits</a> covers this case.</p>
+
+<div class="next">
+<h2 style="margin-top:0">More guides</h2>
+<ul><li><a href="/guides/how-to-test-ai-shopping-agents">How to test an AI shopping agent before it buys</a></li><li><a href="/guides/ai-shopping-agent-sandboxes-compared">AI shopping agent sandboxes compared</a></li><li><a href="/guides/ai-agent-budget-limits">Does your AI shopping agent respect the budget?</a></li></ul>
+</div>
+</main>
+<footer><a href="/">Home</a><a href="/guides/">Guides</a><a href="https://docs.agentdata.shop">Docs</a><a href="/#impressum">Impressum</a></footer>
+</body>
+</html>
