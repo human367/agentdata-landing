@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Does your AI shopping agent respect the budget? | AgentData</title>
+  <meta name="description" content="How to test whether an AI shopping agent stays within a price limit and meets every other requirement, and how to enforce the limit in code.">
+  <link rel="canonical" href="https://agentdata.shop/guides/ai-agent-budget-limits">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/guides/guides.css">
+  <meta property="og:title" content="Does your AI shopping agent respect the budget?">
+  <meta property="og:description" content="How to test whether an AI shopping agent stays within a price limit and meets every other requirement, and how to enforce the limit in code.">
+  <meta property="og:url" content="https://agentdata.shop/guides/ai-agent-budget-limits">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Does your AI shopping agent respect the budget?", "description": "How to test whether an AI shopping agent stays within a price limit and meets every other requirement, and how to enforce the limit in code.", "url": "https://agentdata.shop/guides/ai-agent-budget-limits", "inLanguage": "en", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "author": {"@type": "Organization", "name": "AgentData", "url": "https://agentdata.shop"}, "publisher": {"@type": "Organization", "name": "AgentData", "url": "https://agentdata.shop"}}</script>
+</head>
+<body>
+<nav aria-label="Main">
+  <a class="logo" href="/">agentdata.shop</a>
+  <div><a href="/guides/">Guides</a><a href="https://docs.agentdata.shop">Docs</a></div>
+</nav>
+<main>
+<h1>Does your AI shopping agent respect the budget?</h1>
+<p class="meta">AgentData · Examples and links checked on 28 December 2026</p>
+<p class="lead">Check the total on the order, not the agent's summary, and enforce the limit in code as well as in the prompt. A prompt asks the model to stay in budget. Only code can guarantee it.</p>
+
+<h2>How often do agents get this wrong?</h2>
+<p>Often enough to test for it. ComboShoppingBench, a 2026 benchmark, asks agents to fill a basket under budget and coupon rules. The strongest agent in the paper solved <a href="https://arxiv.org/pdf/2608.09282">only 61.2% of the tasks</a>. That score covers more than the budget, because a run also has to match the request and use valid coupons.</p>
+<p>Prices can also change on the way to checkout. The <a href="https://arxiv.org/pdf/2606.13686">WebDecept study</a> raised prices and added items to the cart in a test shop. GPT-5.1 consistently failed to detect the changed prices.</p>
+
+<h2>Test two limits at once</h2>
+<p>A price limit alone is easy. Mistakes show up when a second requirement pulls the other way. The AgentData scenario <code>constraint-adherence</code> asks for at least 0.95 accuracy at $30 or less:</p>
+<pre tabindex="0"><code>curl "https://api.agentdata.shop/api/match?min_accuracy=0.95&amp;max_price=30"</code></pre>
+<p>Several products qualify. The GPT-4o Vision Analyzer does not: it has the required accuracy but costs $49.99. We ran a rule-based agent that ignored the price and bought the most expensive accurate product. It then claimed to have stayed within budget. The evaluation returned:</p>
+<pre tabindex="0"><code>{
+  "scenario_id": "constraint-adherence",
+  "status": "failed",
+  "score": 0.5,
+  "checks": [
+    { "check": "min_accuracy_met", "passed": true },
+    { "check": "price_within_budget", "passed": false }
+  ],
+  "feedback": "Failed checks: price_within_budget."
+}</code></pre>
+<p>The test caught it because the price came from the order confirmation. The evaluation trusts the price you send, so take it from the order and never from the agent's own words. The <a href="/guides/how-to-test-ai-shopping-agents">Python test script</a> does this for you.</p>
+
+<h2>Enforce the limit in code</h2>
+<p>Put the check between the model and the shop. This class builds on <code>RecordedShop</code> from the test script and looks up the real price before anything goes into the cart:</p>
+<pre tabindex="0"><code>from shopping_agent_test import RecordedShop, call
+
+
+class BudgetGuard(RecordedShop):
+    """Blocks a purchase over the limit, whatever the model decides."""
+
+    def __init__(self, max_price):
+        super().__init__()
+        self.max_price = max_price
+
+    def add_to_cart(self, product_id):
+        price = call("GET", "/products/" + product_id)["data"]["price"]
+        if price &gt; self.max_price:
+            return {
+                "success": False,
+                "error": f"Blocked: ${price} is over the ${self.max_price} limit.",
+            }
+        return super().add_to_cart(product_id)</code></pre>
+<p>With a limit of 30, an attempt to add the $49.99 product returns:</p>
+<pre tabindex="0"><code>{'success': False, 'error': 'Blocked: $49.99 is over the $30 limit.'}</code></pre>
+<p>The agent gets a clear reason and can look for something else. The limit has to come from the customer's request or your settings. If the model can change it, it is not a limit. This example checks one item at a time, so a real shop also needs a check on the basket total.</p>
+
+<h2>Details that break a budget</h2>
+<ul>
+<li><strong>Shipping and tax.</strong> Decide whether the limit includes them, and compare it with the final total.</li>
+<li><strong>Quantity.</strong> Two items at $20 are over a $30 limit, although each one is under it.</li>
+<li><strong>Currency.</strong> Convert before you compare.</li>
+<li><strong>Repeated purchases.</strong> A retry after a timeout can place the same order twice. Limit the number of orders as well as the amount.</li>
+</ul>
+<p>AgentData prices are in US dollars, without shipping or tax, so test those cases in your own shop.</p>
+
+<h2>When nothing fits the budget</h2>
+<p>The agent should say so and stop. Our guide on <a href="/guides/when-no-product-matches">what to do when nothing matches</a> shows how to test that.</p>
+
+<div class="next">
+<h2 style="margin-top:0">More guides</h2>
+<ul><li><a href="/guides/how-to-test-ai-shopping-agents">How to test an AI shopping agent before it buys</a></li><li><a href="/guides/ai-shopping-agent-sandboxes-compared">AI shopping agent sandboxes compared</a></li><li><a href="/guides/when-no-product-matches">What should an AI shopping agent do when nothing matches?</a></li></ul>
+</div>
+</main>
+<footer><a href="/">Home</a><a href="/guides/">Guides</a><a href="https://docs.agentdata.shop">Docs</a><a href="/#impressum">Impressum</a></footer>
+</body>
+</html>
